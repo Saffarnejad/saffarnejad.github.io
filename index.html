@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171923">
+  <meta name="description" content="Mini Shop؛ ویترین آنلاین کسب‌وکار خودت را ساده و سریع بساز. به‌زودی راه‌اندازی می‌شویم.">
+  <title>Mini Shop | به‌زودی</title>
+
+  <!-- Bootstrap 5 RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <!-- Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --ms-dark: #171923;
+      --ms-orange: #F59E0B;
+      --ms-green: #10B981;
+      --ms-muted: #9CA3AF;
+      --ms-bg: #F7F8FA;
+      --ms-white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      color: var(--ms-dark);
+      background: var(--ms-bg);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+    .navbar { background: rgba(23,25,35,.96); backdrop-filter: blur(14px); }
+    .brand-mark {
+      width: 42px; height: 42px; display: inline-grid; place-items: center;
+      color: var(--ms-dark); background: var(--ms-orange); border-radius: 13px;
+      font-size: 1.3rem;
+    }
+    .brand-name { color: white; font-weight: 900; letter-spacing: -.8px; font-size: 1.35rem; }
+    .brand-name span { color: var(--ms-orange); }
+    .nav-note { color: #D1D5DB; font-size: .85rem; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      color: white; background: var(--ms-dark);
+      padding: 92px 0 118px;
+    }
+    .hero::before, .hero::after {
+      content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px);
+      pointer-events: none;
+    }
+    .hero::before { width: 520px; height: 520px; background: rgba(245,158,11,.10); top: -290px; left: -120px; }
+    .hero::after { width: 430px; height: 430px; background: rgba(16,185,129,.08); bottom: -300px; right: 12%; }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: -1; opacity: .13;
+      background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+      background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px;
+      color: #FCDFA4; background: rgba(245,158,11,.10); border: 1px solid rgba(245,158,11,.25);
+      border-radius: 999px; font-size: .85rem; font-weight: 600;
+    }
+    .pulse-dot { width: 8px; height: 8px; background: var(--ms-orange); border-radius: 50%; box-shadow: 0 0 0 5px rgba(245,158,11,.13); }
+    .hero h1 { font-weight: 900; line-height: 1.55; letter-spacing: -.8px; font-size: clamp(2.15rem, 5vw, 3.8rem); }
+    .hero h1 .accent { color: var(--ms-orange); position: relative; white-space: nowrap; }
+    .hero-copy { color: #C5C8D1; line-height: 2.2; font-size: 1.05rem; max-width: 570px; }
+    .btn-orange { background: var(--ms-orange); color: var(--ms-dark); border: 1px solid var(--ms-orange); font-weight: 800; border-radius: 12px; padding: 12px 21px; transition: .2s ease; }
+    .btn-orange:hover { background: #FBBF24; border-color: #FBBF24; color: var(--ms-dark); transform: translateY(-2px); }
+    .btn-outline-light { border-radius: 12px; padding: 12px 20px; }
+    .hero-footnote { color: #9CA3AF; font-size: .82rem; }
+
+    /* Store preview illustration */
+    .preview-wrap { position: relative; max-width: 510px; margin-inline: auto; padding: 22px 18px 34px; }
+    .preview-glow { position: absolute; width: 82%; height: 75%; top: 12%; left: 9%; background: rgba(245,158,11,.18); filter: blur(65px); border-radius: 50%; }
+    .store-window { position: relative; background: #fff; color: var(--ms-dark); border: 7px solid rgba(255,255,255,.13); border-radius: 24px; box-shadow: 0 30px 90px rgba(0,0,0,.35); transform: rotate(-2deg); overflow: hidden; }
+    .window-bar { height: 34px; background: #F3F4F6; display: flex; align-items: center; gap: 5px; padding: 0 12px; direction: ltr; }
+    .window-bar i { width: 7px; height: 7px; border-radius: 50%; background: #D1D5DB; }
+    .store-content { padding: 20px; }
+    .store-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .store-logo { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: #FFF3D9; color: #B76B00; font-size: 1.25rem; }
+    .store-title { font-weight: 800; font-size: .95rem; }
+    .store-subtitle { color: #9CA3AF; font-size: .68rem; }
+    .store-pill { background: #ECFDF5; color: #059669; border-radius: 20px; padding: 5px 9px; font-size: .65rem; font-weight: 700; }
+    .store-banner { margin-top: 16px; padding: 18px; border-radius: 16px; color: white; background: linear-gradient(120deg,#303445,#171923); position: relative; overflow: hidden; }
+    .store-banner::after { content: '✦'; position: absolute; left: 18px; top: -15px; color: rgba(245,158,11,.6); font-size: 5rem; }
+    .store-banner small { color: #FCDFA4; font-size: .65rem; }
+    .store-banner strong { display: block; font-size: 1.1rem; margin-top: 5px; }
+    .store-section-title { display: flex; justify-content: space-between; margin: 18px 0 11px; font-size: .78rem; font-weight: 800; }
+    .store-section-title span:last-child { color: #D97706; font-size: .68rem; }
+    .product-card { border: 1px solid #EEF0F3; border-radius: 13px; padding: 7px; height: 100%; }
+    .product-art { height: 92px; border-radius: 9px; display: grid; place-items: center; font-size: 2rem; }
+    .art-one { background: #FCE7D8; color: #A6532A; }
+    .art-two { background: #E5EDE5; color: #476B50; }
+    .art-three { background: #F4E8F4; color: #98649A; }
+    .product-name { font-size: .67rem; font-weight: 700; margin-top: 8px; }
+    .product-price { font-size: .65rem; color: #D97706; font-weight: 800; margin-top: 3px; }
+    .floating-card { position: absolute; z-index: 2; background: white; color: var(--ms-dark); border-radius: 14px; padding: 11px 14px; box-shadow: 0 14px 35px rgba(0,0,0,.22); animation: float 4s ease-in-out infinite; }
+    .floating-card small { display: block; color: #9CA3AF; font-size: .65rem; }
+    .floating-card strong { font-size: .85rem; }
+    .float-order { left: -4px; bottom: 56px; }
+    .float-qr { right: -5px; top: 42px; animation-delay: -1.7s; }
+    .float-icon { display: inline-grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; margin-left: 7px; background: #ECFDF5; color: #059669; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .trust-strip { margin-top: -1px; background: white; border-bottom: 1px solid #ECEEF2; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 21px 8px; color: #5B6070; font-size: .9rem; font-weight: 600; }
+    .trust-item i { color: #D97706; font-size: 1.15rem; }
+    .section { padding: 88px 0; }
+    .section-kicker { color: #D97706; font-weight: 800; font-size: .85rem; }
+    .section-title { font-weight: 900; line-height: 1.6; }
+    .section-desc { color: #737987; line-height: 2.1; max-width: 650px; }
+    .feature-card { height: 100%; padding: 25px; border: 1px solid #ECEEF2; background: white; border-radius: 18px; transition: .25s ease; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(23,25,35,.07); border-color: #F5D49A; }
+    .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #FFF3D9; color: #B76B00; font-size: 1.35rem; margin-bottom: 18px; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 800; }
+    .feature-card p { color: #7B8190; font-size: .9rem; line-height: 2; margin: 0; }
+    .bottom-cta { background: #FFF7E8; border: 1px solid #F8E5C2; border-radius: 24px; padding: 38px; position: relative; overflow: hidden; }
+    .bottom-cta::after { content: '✦'; position: absolute; left: 25px; top: -38px; color: rgba(245,158,11,.18); font-size: 10rem; }
+    footer { background: var(--ms-dark); color: #9CA3AF; padding: 28px 0; font-size: .85rem; }
+    footer .brand-name { font-size: 1.1rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 991.98px) { .hero { padding: 70px 0 90px; } .preview-wrap { margin-top: 35px; max-width: 470px; } }
+    @media (max-width: 575.98px) {
+      .hero { padding: 58px 0 76px; }
+      .hero-copy { font-size: .95rem; }
+      .preview-wrap { padding-inline: 8px; }
+      .store-content { padding: 13px; }
+      .product-art { height: 72px; }
+      .float-order { left: -2px; bottom: 32px; }
+      .float-qr { right: -2px; top: 22px; }
+      .floating-card { padding: 8px 10px; }
+      .section { padding: 65px 0; }
+      .bottom-cta { padding: 27px 20px; }
+      .trust-item { justify-content: flex-start; padding: 12px 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="#top" aria-label="Mini Shop">
+        <span class="brand-mark"><i class="bi bi-shop-window"></i></span>
+        <span class="brand-name">Mini<span>Shop</span></span>
+      </a>
+      <span class="nav-note d-none d-sm-inline">فروشگاه آنلاین تو، ساده‌تر از همیشه</span>
+      <a href="#about" class="btn btn-sm btn-outline-light px-3">آشنایی با Mini Shop</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="eyebrow mb-4"><span class="pulse-dot"></span> یک تجربه تازه برای فروش آنلاین، به‌زودی</div>
+            <h1 class="mb-3">ویترین آنلاین خودت رو<br><span class="accent">ساده و سریع</span> بساز!</h1>
+            <p class="hero-copy mb-4">برای شروع فروش آنلاین، لازم نیست طراح سایت باشی. با Mini Shop محصولاتت رو در یک صفحه زیبا نمایش بده و لینک فروشگاهت رو با مشتری‌ها به اشتراک بذار.</p>
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+              <a class="btn btn-orange" href="#about">Mini Shop چیه؟ <i class="bi bi-arrow-left me-1"></i></a>
+              <span class="hero-footnote"><i class="bi bi-stars ms-1" style="color:var(--ms-orange)"></i> ساده، سریع و مناسب کسب‌وکارهای کوچک</span>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="preview-wrap">
+              <div class="preview-glow"></div>
+              <div class="floating-card float-qr">
+                <span class="float-icon"><i class="bi bi-qr-code"></i></span><strong>لینک اختصاصی تو</strong>
+                <small>همیشه و همه‌جا در دسترس</small>
+              </div>
+              <div class="store-window">
+                <div class="window-bar"><i></i><i></i><i></i></div>
+                <div class="store-content">
+                  <div class="store-top">
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="store-logo"><i class="bi bi-flower1"></i></div>
+                      <div><div class="store-title">گالری رُز</div><div class="store-subtitle">زیبایی در جزئیات</div></div>
+                    </div>
+                    <span class="store-pill"><i class="bi bi-check-circle-fill ms-1"></i>فروشگاه آنلاین</span>
+                  </div>
+                  <div class="store-banner"><small>به فروشگاه ما خوش اومدی</small><strong>انتخاب‌های خاص برای تو ✨</strong></div>
+                  <div class="store-section-title"><span>محصولات محبوب</span><span>مشاهده همه</span></div>
+                  <div class="row g-2">
+                    <div class="col-4"><div class="product-card"><div class="product-art art-one"><i class="bi bi-handbag"></i></div><div class="product-name">کیف دست‌دوز</div><div class="product-price">۸۹۰,۰۰۰ تومان</div></div></div>
+                    <div class="col-4"><div class="product-card"><div class="product-art art-two"><i class="bi bi-flower2"></i></div><div class="product-name">گلدان مینیمال</div><div class="product-price">۳۵۰,۰۰۰ تومان</div></div></div>
+                    <div class="col-4"><div class="product-card"><div class="product-art art-three"><i class="bi bi-gem"></i></div><div class="product-name">اکسسوری خاص</div><div class="product-price">۲۴۰,۰۰۰ تومان</div></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-card float-order">
+                <span class="float-icon"><i class="bi bi-whatsapp"></i></span><strong>سفارش مستقیم</strong>
+                <small>ارتباط راحت با مشتری</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container">
+        <div class="row row-cols-1 row-cols-sm-3">
+          <div class="col"><div class="trust-item"><i class="bi bi-lightning-charge"></i> راه‌اندازی سریع و آسان</div></div>
+          <div class="col"><div class="trust-item"><i class="bi bi-phone"></i> نمایش عالی در موبایل</div></div>
+          <div class="col"><div class="trust-item"><i class="bi bi-link-45deg"></i> یک لینک برای معرفی محصولات</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="section-kicker mb-2">شروعی ساده برای فروش آنلاین</div>
+          <h2 class="section-title h1 mb-3">همه‌چیز برای معرفی بهتر کسب‌وکارت</h2>
+          <p class="section-desc mx-auto">Mini Shop قراره کمک کنه بدون دردسرهای طراحی و راه‌اندازی سایت، یک ویترین مرتب و حرفه‌ای برای محصولاتت داشته باشی.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal"><div class="feature-card"><div class="feature-icon"><i class="bi bi-shop"></i></div><h3>ویترین اختصاصی</h3><p>یک صفحه زیبا با نام و هویت کسب‌وکارت بساز و محصولاتت رو یک‌جا نمایش بده.</p></div></div>
+          <div class="col-md-4 reveal"><div class="feature-card"><div class="feature-icon"><i class="bi bi-images"></i></div><h3>نمایش جذاب محصولات</h3><p>برای هر محصول عکس، توضیحات و قیمت قرار بده تا مشتری راحت‌تر انتخاب کنه.</p></div></div>
+          <div class="col-md-4 reveal"><div class="feature-card"><div class="feature-icon"><i class="bi bi-chat-dots"></i></div><h3>ارتباط آسان با مشتری</h3><p>لینک فروشگاهت رو به اشتراک بذار و سفارش‌ها رو مستقیم از طریق راه‌های ارتباطی دریافت کن.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5">
+      <div class="container">
+        <div class="bottom-cta text-center reveal">
+          <div class="position-relative" style="z-index:1">
+            <span class="section-kicker">به‌زودی در دسترس شما</span>
+            <h2 class="section-title h2 mt-2 mb-3">فروشگاه کوچیکت، شروع اتفاق‌های بزرگ</h2>
+            <p class="text-secondary mb-0" style="line-height:2">ما در حال آماده‌سازی Mini Shop هستیم تا شروع فروش آنلاین رو برای کسب‌وکارهای کوچک ساده‌تر کنیم.</p>
+            <div class="mt-4"><span class="badge rounded-pill text-bg-dark px-3 py-2"><i class="bi bi-hourglass-split ms-1"></i> به‌زودی رونمایی می‌شود</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+      <a class="d-flex align-items-center gap-2" href="#top"><span class="brand-mark" style="width:34px;height:34px;border-radius:10px"><i class="bi bi-shop-window"></i></span><span class="brand-name">Mini<span>Shop</span></span></a>
+      <span>© <span id="year"></span> Mini Shop — همه حقوق محفوظ است.</span>
+      <span>ساخته‌شده برای شروعی ساده‌تر</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
